@@ -1,0 +1,13 @@
+services:
+  readwise-anki-bot:
+    build: .
+    environment:
+      - READWISE_API_TOKEN=${READWISE_API_TOKEN}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANKI_DECK_PREFIX=Readwise
+      - SYNC_CRON=0 0 * * *
+      - ANKI_CONNECT_URL=http://host.docker.internal:8765
+    volumes:
+      - ./state.db:/app/state.db
+    network_mode: host
+    restart: unless-stopped

@@ -1,0 +1,27 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #0f0f0f; color: #e0e0e0; min-height: 100vh; }
+.container { max-width: 720px; margin: 0 auto; padding: 2rem; }
+header { text-align: center; margin-bottom: 2rem; }
+h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+.subtitle { color: #888; font-size: 0.9rem; }
+.status-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.stat { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px; padding: 1rem; text-align: center; }
+.stat .label { display: block; font-size: 0.75rem; color: #666; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+.stat .value { font-size: 1.5rem; font-weight: 600; color: #7dd3fc; }
+.actions { text-align: center; margin-bottom: 2rem; padding: 1rem; background: #1a1a1a; border-radius: 8px; }
+.btn { padding: 0.6rem 1.5rem; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; transition: opacity 0.2s; }
+.btn.primary { background: #3b82f6; color: white; }
+.btn.primary:hover { opacity: 0.85; }
+.htmx-indicator { display: none; color: #888; margin-left: 1rem; }
+.htmx-request .htmx-indicator { display: inline; }
+.htmx-request .btn { opacity: 0.5; }
+.config { background: #1a1a1a; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.config h2, .logs h2 { font-size: 1rem; color: #888; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: 0.85rem; color: #888; margin-bottom: 0.3rem; }
+.form-group input { width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #333; background: #0f0f0f; color: #e0e0e0; }
+.logs table { width: 100%; border-collapse: collapse; background: #1a1a1a; border-radius: 8px; overflow: hidden; }
+.logs th, .logs td { padding: 0.75rem 1rem; text-align: left; font-size: 0.85rem; }
+.logs th { background: #111; color: #666; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; }
+.logs tr.success td:last-child { color: #4ade80; }
+.logs tr.error td:last-child { color: #f87171; }

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readwise → Anki</title>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body hx-boost="true">
+    <div class="container">
+        <header>
+            <h1>📚 Readwise → Anki</h1>
+            <p class="subtitle">Flashcard bot powered by GPT-4o Mini</p>
+        </header>
+
+        <section class="status-panel">
+            <div class="stat">
+                <span class="label">Total Cards</span>
+                <span class="value" id="total-cards" hx-get="/api/status" hx-trigger="every 10s" hx-swap="innerHTML" hx-select="#total-cards" hx-select-oob="#total-cards">
+                    {{state.total_cards_created}}
+                </span>
+            </div>
+            <div class="stat">
+                <span class="label">Last Sync</span>
+                <span class="value" id="last-sync">{{state.last_sync_time or "Never"}}</span>
+            </div>
+            <div class="stat">
+                <span class="label">Last Highlight ID</span>
+                <span class="value">{{state.last_synced_highlight_id or "—"}}</span>
+            </div>
+        </section>
+
+        <section class="actions">
+            <button class="btn primary" hx-post="/api/sync" hx-target="#sync-result" hx-indicator="#spinner">
+                Sync Now
+            </button>
+            <span id="spinner" class="htmx-indicator">⟳ Syncing…</span>
+            <span id="sync-result"></span>
+        </section>
+
+        <section class="config">
+            <h2>Configuration</h2>
+            <form hx-post="/api/config" hx-trigger="submit" hx-swap="none">
+                <div class="form-group">
+                    <label>Readwise Token</label>
+                    <input name="key" type="hidden" value="READWISE_API_TOKEN">
+                    <input name="value" type="password" placeholder="rwk_...">
+                </div>
+                <div class="form-group">
+                    <label>OpenAI API Key</label>
+                    <input name="key" type="hidden" value="OPENAI_API_KEY">
+                    <input name="value" type="password" placeholder="sk-...">
+                </div>
+                <div class="form-group">
+                    <label>Deck Prefix</label>
+                    <input name="key" type="hidden" value="ANKI_DECK_PREFIX">
+                    <input name="value" type="text" value="Readwise">
+                </div>
+                <button type="submit" class="btn">Save Config</button>
+            </form>
+        </section>
+
+        <section class="logs">
+            <h2>Recent Activity</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Book</th>
+                        <th>Cards</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="log-table">
+                    {% for log in logs %}
+                    <tr class="{{log.status}}">
+                        <td>{{log.created_at}}</td>
+                        <td>{{log.book_title}}</td>
+                        <td>{{log.cards_created}}</td>
+                        <td>{{log.status}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+</html>
